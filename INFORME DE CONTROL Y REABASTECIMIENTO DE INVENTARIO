@@ -1,0 +1,68 @@
+# ========================================================
+# Nombre del estudiante: Alexander Murillo Garcia
+# Grupo: 564
+# Programa: Ingeniería de Telecomunicaciones
+# CEAD: Palmira
+# Solución: Problema 3 - Control de Reabastecimiento de Inventario
+# ========================================================
+
+def calcular_cantidad_pedir(stock_actual, stock_minimo):
+    """
+    Calcula la cantidad exacta de unidades a pedir para reabastecer un articulo.
+    Si el stock actual es menor al minimo requerido, calcula la diferencia.
+    De lo contrario, retorna cero.
+    """
+    if stock_actual < stock_minimo:
+        return stock_minimo - stock_actual
+    else:
+        return 0
+
+def procesar_inventario(matriz_articulos):
+    """
+    Recorre la matriz de inventario y genera el informe de reabastecimiento.
+    """
+    print("=" * 70)
+    print("      INFORME DE CONTROL Y REABASTECIMIENTO DE INVENTARIO")
+    print("=" * 70)
+    print(f"{'Código':<8} | {'Artículo':<22} | {'Actual':<8} | {'Mínimo':<8} | {'A Pedir':<8} | {'Estado':<10}")
+    print("-" * 70)
+    
+    total_articulos_pedir = 0
+    total_unidades_pedir = 0
+    
+    for fila in matriz_articulos:
+        codigo = fila[0]
+        nombre = fila[1]
+        stock_actual = fila[2]
+        stock_minimo = fila[3]
+        
+        cantidad_pedir = calcular_cantidad_pedir(stock_actual, stock_minimo)
+        
+        if cantidad_pedir > 0:
+            estado = "Reordenar"
+            total_articulos_pedir += 1
+            total_unidades_pedir += cantidad_pedir
+        else:
+            estado = "Óptimo"
+            
+        print(f"{codigo:<8} | {nombre:<22} | {stock_actual:<8} | {stock_minimo:<8} | {cantidad_pedir:<8} | {estado:<10}")
+        
+    print("-" * 70)
+    print(f"Resumen: {total_articulos_pedir} artículos necesitan pedido ({total_unidades_pedir} unidades en total).")
+    print("=" * 70)
+
+def main():
+    # Matriz con al menos 5 artículos: [Código, Nombre, Stock actual, Stock mínimo]
+    inventario = [
+        ["ART001", "Teclado Mecánico", 4, 10],
+        ["ART002", "Mouse Óptico", 15, 12],
+        ["ART003", "Monitor 24 Pulgadas", 2, 5],
+        ["ART004", "Cable HDMI 2m", 8, 20],
+        ["ART005", "Memoria USB 64GB", 25, 15],
+        ["ART006", "Auriculares USB", 3, 8]
+    ]
+    
+    procesar_inventario(inventario)
+
+if __name__ == "__main__":
+    main()
